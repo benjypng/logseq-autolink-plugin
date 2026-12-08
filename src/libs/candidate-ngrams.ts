@@ -11,12 +11,16 @@ export const candidateNgrams = (content: string): string[] => {
       let n = 1;
       n <= (logseq.settings?.maxNGrams as number) && i + n <= words.length;
       n++
-    )
-      set.add(
-        words
-          .slice(i, i + n)
-          .join(' ')
-          .toLowerCase(),
-      )
+    ) {
+      const ngram = words
+        .slice(i, i + n)
+        .join(' ')
+        .toLowerCase()
+      set.add(ngram)
+      // Also try without a leading elision: "l'appel d'offre" -> "appel d'offre"
+      set.add(ngram.replace(/^[^\s']+'(?=\S)/, ''))
+      // Also try without a trailing possessive: "logseq's" -> "logseq"
+      set.add(ngram.replace(/(?:'s|(?<=s)')$/, ''))
+    }
   return [...set]
 }
