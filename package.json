@@ -12,6 +12,7 @@
   "scripts": {
     "dev": "bunx vite",
     "build": "bunx vite build",
+    "test": "bun test",
     "prepare": "husky",
     "lint:precommit": "echo \"Running biome\" && bunx biome check . --write && echo \"Running tsc\" && tsc --noEmit"
   },
@@ -31,6 +32,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.3.11",
+    "@types/bun": "^1.4.5",
     "@types/node": "^25.0.3",
     "husky": "^9.1.7",
     "typescript": "^5.5.4",
