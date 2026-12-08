@@ -19,6 +19,8 @@ export const candidateNgrams = (content: string): string[] => {
       set.add(ngram)
       // Also try without a leading elision: "l'appel d'offre" -> "appel d'offre"
       set.add(ngram.replace(/^[^\s']+'(?=\S)/, ''))
+      // Also try without a trailing possessive: "logseq's" -> "logseq"
+      set.add(ngram.replace(/(?:'s|(?<=s)')$/, ''))
     }
   return [...set]
 }

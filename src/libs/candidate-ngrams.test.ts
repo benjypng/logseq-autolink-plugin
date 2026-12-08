@@ -31,6 +31,16 @@ describe('candidateNgrams', () => {
   test('yields no empty candidate for a detached apostrophe', () => {
     expect(candidateNgrams("L' appel")).toEqual(["l'", "l' appel", 'appel'])
   })
+
+  test('also yields the n-grams without their trailing possessive', () => {
+    expect(candidateNgrams("Claude Code's users' guide")).toEqual(
+      expect.arrayContaining(['claude code', "claude code's users", 'users']),
+    )
+  })
+
+  test('keeps the other contractions', () => {
+    expect(candidateNgrams("Don't")).not.toContain('don')
+  })
 })
 
 describe('autolink after an elision', () => {
@@ -49,6 +59,30 @@ describe('autolink after an elision', () => {
   test('still links the titles that contain the elision', () => {
     expect(autolink("L'État pourvoit.", ["L'État", 'État'])).toBe(
       "[[L'État]] pourvoit.",
+    )
+  })
+})
+
+describe('autolink before a possessive', () => {
+  test('links the word before the possessive', () => {
+    expect(autolink("Logseq's plugin", ['Logseq'])).toBe("[[Logseq]]'s plugin")
+  })
+
+  test('links the title before the possessive', () => {
+    expect(autolink("Claude Code's features", ['Claude Code'])).toBe(
+      "[[Claude Code]]'s features",
+    )
+  })
+
+  test('links the word before a plural possessive', () => {
+    expect(autolink("The Beatles' songs", ['Beatles'])).toBe(
+      "The [[Beatles]]' songs",
+    )
+  })
+
+  test('still links the titles that contain the possessive', () => {
+    expect(autolink("Ohm's law applies.", ["Ohm's law", 'Ohm'])).toBe(
+      "[[Ohm's law]] applies.",
     )
   })
 })
